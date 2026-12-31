@@ -45,3 +45,35 @@ document.querySelectorAll(".service-visual[data-appliance]").forEach((visual) =>
     visual.innerHTML = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${drawing}</svg>`;
   }
 });
+
+// Google Ads (Easy) — contadores de clique no WhatsApp e em ligação.
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag("js", new Date());
+gtag("config", "AW-18666989417");
+
+const googleAdsTag = document.createElement("script");
+googleAdsTag.async = true;
+googleAdsTag.src = "https://www.googletagmanager.com/gtag/js?id=AW-18666989417";
+document.head.appendChild(googleAdsTag);
+
+document.addEventListener("click", (event) => {
+  const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+  if (!link) return;
+
+  const href = link.getAttribute("href") || "";
+  let sendTo = null;
+  if (href.includes("wa.me/5564992070004") || href.includes("api.whatsapp.com")) {
+    sendTo = "AW-18666989417/Du5_CNDv99gdEOnOjsVF";
+  } else if (href.startsWith("tel:")) {
+    sendTo = "AW-18666989417/vDo2CNPv99gdEOnOjsVF";
+  }
+
+  if (sendTo) {
+    gtag("event", "conversion", {
+      send_to: sendTo,
+      value: 0,
+      currency: "BRL"
+    });
+  }
+});
